@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /google-services.json
+Sitemap: https://www.clockinpro.app/sitemap.xml
