@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Time Tracker &amp; Personal Timesheet | Clock In Pro</title>
+  <meta name="description" content="Start a shift, add past hours, manage breaks and see weekly and monthly pay estimates. Use the free Clock In Pro timesheet in your browser and export CSV or JSON.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Nocturnal Devs">
+  <meta name="application-name" content="Clock In Pro">
+
+  <link rel="canonical" href="https://www.clockinpro.app/app/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clock In Pro">
+  <meta property="og:url" content="https://www.clockinpro.app/app/">
+  <meta property="og:title" content="Online Time Tracker &amp; Personal Timesheet | Clock In Pro">
+  <meta property="og:description" content="Start a shift, add past hours, manage breaks and see weekly and monthly pay estimates. Use the free Clock In Pro timesheet in your browser and export CSV or JSON.">
+  <meta property="og:image" content="https://www.clockinpro.app/assets/clock-in-pro.jpg">
+  <meta property="og:image:alt" content="Clock In Pro online time clock against a riverside skyline at sunrise">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Online Time Tracker &amp; Personal Timesheet | Clock In Pro">
+  <meta name="twitter:description" content="Start a shift, add past hours, manage breaks and see weekly and monthly pay estimates. Use the free Clock In Pro timesheet in your browser and export CSV or JSON.">
+  <meta name="twitter:image" content="https://www.clockinpro.app/assets/clock-in-pro.jpg">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/tools.css">
+  <link rel="modulepreload" href="/assets/time-utils.js">
+  <link rel="modulepreload" href="/assets/hours.mjs">
+  <link rel="modulepreload" href="/assets/store.js">
+  <link rel="modulepreload" href="/assets/clock.js">
+  <link rel="modulepreload" href="/assets/languages.js">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.clockinpro.app/#publisher",
+      "name": "Nocturnal Devs",
+      "url": "https://www.nocturnaldevs.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.clockinpro.app/#website",
+      "url": "https://www.clockinpro.app/",
+      "name": "Clock In Pro",
+      "publisher": {
+        "@id": "https://www.clockinpro.app/#publisher"
+      },
+      "inLanguage": "en",
+      "sameAs": [
+        "https://apps.apple.com/us/app/clock-in-pro/id6760953624",
+        "https://play.google.com/store/apps/details?id=com.nocturnaldevs.hourstracker"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.clockinpro.app/app/#page",
+      "url": "https://www.clockinpro.app/app/",
+      "name": "Online Time Tracker & Personal Timesheet | Clock In Pro",
+      "description": "Start a shift, add past hours, manage breaks and see weekly and monthly pay estimates. Use the free Clock In Pro timesheet in your browser and export CSV or JSON.",
+      "isPartOf": {
+        "@id": "https://www.clockinpro.app/#website"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "primaryImageOfPage": "https://www.clockinpro.app/assets/clock-in-pro.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Clock In Pro",
+          "item": "https://www.clockinpro.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Online time tracker",
+          "item": "https://www.clockinpro.app/app/"
+        }
+      ]
+    }
+  ]
+}</script>
+  <script defer src="/assets/site.js"></script>
+  <script type="module" src="/assets/tracker.js"></script>
+</head>
+<body class="tracker">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+  <a href="/" class="brand"><img src="/assets/mark.svg" alt="" width="39" height="39">Clock In Pro</a>
+  <a class="back" href="/#calculators">Calculators</a>
+  <select id="language-select" aria-label="Language">
+    <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="zh">中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="it">Italiano</option>
+  </select>
+</div></header>
+
+<main id="main">
+<div class="wrap app-shell">
+  <div class="page-top">
+    <h1 id="app-title">Online time tracker</h1>
+    <span class="local-label"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.7 5v5c0 5.8 3.3 9.5 8.3 12 5-2.5 8.3-6.2 8.3-12V5L12 2Zm-4 10 2.6 2.6L16 9"/></svg> <span id="local">Saved in this browser</span></span>
+  </div>
+  <nav aria-label="Tracker" class="tabs">
+    <a href="#dashboard" id="tab-dashboard" aria-current="page"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> <span data-lang="dashboard">Dashboard</span></a>
+    <a href="#time-tracking" id="tab-time-tracking"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 9h16M9 9v12m-5-6h16"/></svg> <span data-lang="time-tracking">Time Tracking</span></a>
+    <a href="#earnings" id="tab-earnings"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/></svg> <span data-lang="earnings">Earnings</span></a>
+    <a href="#settings" id="tab-settings"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></svg> <span data-lang="settings">Settings</span></a>
+  </nav>
+  <noscript>Turn on JavaScript and browser storage to track time on this device.</noscript>
+  <p id="app-error" class="error" role="alert"></p>
+  <div id="notice" role="status" hidden></div>
+  <section id="dashboard-content" class="tab-content">
+    <div class="workspace">
+      <section class="clock-card" aria-label="Time clock">
+  <div class="clock-meta"><span id="today"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 10h18M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg> <span id="date-text">Today</span></span><span id="status-message" role="status">Clocked out</span></div>
+  <div class="digits" dir="ltr"><time id="current-time" role="timer">00:00:00</time><span id="period"></span></div>
+  <div id="shift-info" hidden></div>
+  <div class="clock-actions">
+    <button class="btn green" id="clock-btn" disabled><span class="play" aria-hidden="true"></span><span id="clock-label">Clock in</span></button>
+    <button class="btn soft" id="pause-btn" hidden>Pause</button>
+  </div>
+  <a href="/app/#add" class="manual"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg> <span id="add-manual">Add time manually</span></a>
+  <div class="clock-foot">
+    <div><span id="week-label">This week</span><strong id="week-hours">0h 00m</strong></div>
+    <div><span id="pay-label">Est. earnings</span><strong id="week-earnings">$0.00</strong></div>
+    <a href="/app/#rate" id="set-rate"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></svg> <span id="rate-label">Set rate</span></a>
+  </div>
+  <p id="clock-error" class="error" role="alert"></p>
+  <noscript>Enable JavaScript and browser storage to run the clock.</noscript>
+</section>
+
+      <section class="panel reports">
+        <div class="pair">
+          <h2 id="report-heading">Hours &amp; pay</h2>
+          <a class="text-link" href="#earnings"><span data-lang="earnings">Earnings</span> <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        </div>
+        <table id="totals">
+          <thead><tr><td></td><th scope="col" data-lang="current-week">Current week</th><th scope="col" data-lang="current-month">Current month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-lang="hours-worked">Hours worked</th><td id="total-week"></td><td id="month-hours"></td></tr>
+            <tr><th scope="row" data-lang="overtime-hours">Overtime hours</th><td id="week-overtime"></td><td id="month-overtime"></td></tr>
+            <tr><th scope="row" data-lang="gross-earnings">Gross earnings</th><td id="gross-week"></td><td id="month-earnings"></td></tr>
+            <tr><th scope="row" data-lang="net-earnings">Net earnings</th><td id="week-net"></td><td id="month-net"></td></tr>
+          </tbody>
+        </table>
+        <p class="hint" id="report-note">Totals include completed shifts. Set your hourly rate to estimate earnings.</p>
+      </section>
+    </div>
+    <section class="panel history">
+      <div class="pair"><h2 data-lang="recent-entries">Recent entries</h2><a class="text-link" href="#time-tracking"><span data-lang="view-all-entries">View all entries</span> <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      <div id="recent-entries"></div>
+    </section>
+  </section>
+
+  <section id="time-tracking-content" class="tab-content" hidden>
+    <div class="workspace">
+      <section class="panel">
+        <h2 data-lang="manual-entry" id="manual-title">Manual time entry</h2>
+        <form id="manual-entry-form">
+<div>
+<label for="entry-date" data-lang="date">Date</label>
+<div>
+<input type="date" id="entry-date" required>
+</div>
+</div>
+<div class="field-grid">
+<div>
+<label for="clock-in-time" data-lang="clock-in-time">Clock In Time</label>
+<div>
+<input type="time" id="clock-in-time" required>
+</div>
+</div>
+<div>
+<label for="clock-out-time" data-lang="clock-out-time">Clock Out Time</label>
+<div>
+<input type="time" id="clock-out-time" required>
+</div>
+</div>
+</div>
+<p class="hint" id="overnight">An earlier clock-out time ends the shift the next day.</p>
+<div>
+<div class="pair">
+<span data-lang="breaks">Breaks</span>
+<button type="button" id="add-break-btn">
+<svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg> <span data-lang="add-break">Add Break</span>
+</button>
+</div>
+<div id="breaks-container">
+</div>
+</div>
+<div>
+<label for="entry-notes" data-lang="notes">Notes (Optional)</label>
+<textarea id="entry-notes" rows="2" maxlength="5000"></textarea>
+</div>
+<div class="actions">
+<button type="submit" id="save-entry-button" class="btn green" data-lang="save-entry">Save Entry</button>
+<button type="button" id="cancel-entry-button" class="btn soft" hidden data-lang="cancel">Cancel</button>
+</div></form>
+      </section>
+      <section class="panel history">
+        <div class="pair"><h2 data-lang="time-entries">Time entries</h2><button id="csv" class="btn small soft">Export CSV</button></div>
+        <div class="filters">
+          <label for="entries-month" data-lang="filter-month">Filter by month</label>
+          <input type="month" id="entries-month">
+          <button class="text-link" id="show-all" data-lang="all-months">All months</button>
+        </div>
+        <div id="time-entries-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="earnings-content" class="tab-content" hidden>
+    <div class="workspace equal">
+      <section class="panel">
+        <h2 data-lang="earnings-summary">Earnings summary</h2>
+        <label for="earnings-period" data-lang="select-period">Select period</label>
+        <select id="earnings-period">
+          <option value="week" data-lang="current-week">Current week</option>
+          <option value="month" data-lang="current-month">Current month</option>
+          <option value="year" data-lang="current-year">Current year</option>
+          <option value="custom" data-lang="custom-range">Custom range</option>
+        </select>
+        <div class="field-grid" id="custom-range" hidden>
+          <div><label for="start-date" data-lang="start-date">Start date</label><input type="date" id="start-date"></div>
+          <div><label for="end-date" data-lang="end-date">End date</label><input type="date" id="end-date"></div>
+        </div>
+        <p id="range-error" class="error" role="alert"></p>
+        <dl class="amounts" id="earnings-report">
+          <div class="pair"><dt data-lang="regular-hours">Regular Hours:</dt><dd id="summary-regular-hours">0.00</dd></div>
+<div class="pair"><dt data-lang="overtime-hours">Overtime Hours:</dt><dd id="summary-overtime-hours">0.00</dd></div>
+<div class="pair"><dt data-lang="regular-pay">Regular Pay:</dt><dd id="summary-regular-pay">0.00</dd></div>
+<div class="pair"><dt data-lang="overtime-pay">Overtime Pay:</dt><dd id="summary-overtime-pay">0.00</dd></div>
+<div class="pair"><dt data-lang="gross-pay">Gross Pay:</dt><dd id="summary-gross-pay">0.00</dd></div>
+<div class="pair"><dt data-lang="tax-deductions">Tax Deductions:</dt><dd id="summary-tax">0.00</dd></div>
+<div class="pair"><dt data-lang="other-deductions">Other Deductions:</dt><dd id="summary-deductions">0.00</dd></div>
+<div class="pair"><dt data-lang="net-pay">Net Pay:</dt><dd id="summary-net-pay">0.00</dd></div>
+        </dl>
+        <a href="#rate" class="text-link"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></svg> <span data-lang="hourly-rate">Hourly rate</span> <span id="current-rate"></span></a>
+        <p class="hint">Estimates use your current rate and weekly overtime threshold. Each shift counts toward the date it began. Check your own pay rules.</p>
+      </section>
+      <section class="panel">
+        <h2 data-lang="manage-deductions">Manage deductions</h2>
+        <form id="tax-form">
+          <div class="field-grid">
+            <div><label for="income-tax-rate" data-lang="income-tax-rate">Income Tax Rate (%)</label>
+<input type="number" id="income-tax-rate" min="0" max="100" step="0.01" value="0">
+</div>
+<div>
+<label for="social-security" data-lang="social-security">Social Security (%)</label>
+<input type="number" id="social-security" min="0" max="100" step="0.01" value="0">
+</div>
+<div>
+<label for="medicare" data-lang="medicare">Medicare (%)</label>
+<input type="number" id="medicare" min="0" max="100" step="0.01" value="0">
+</div>
+<div>
+<label for="state-tax" data-lang="state-tax">State Tax (%)</label>
+<input type="number" id="state-tax" min="0" max="100" step="0.01" value="0">
+</div>
+
+          </div>
+          <button type="submit" id="save-tax-settings" class="btn green" data-lang="save-tax-settings">Save tax settings</button>
+        </form>
+        <hr>
+        <h3 data-lang="custom-deductions">Custom deductions</h3>
+        <p class="hint">A fixed amount applies once per report with shifts. A percentage applies to gross pay.</p>
+        <div id="custom-deductions-list"></div>
+        <form id="deduction-form">
+<div>
+<label for="deduction-name" data-lang="deduction-name">Deduction Name</label>
+<input type="text" maxlength="100" id="deduction-name" required>
+</div>
+<div>
+<label for="deduction-type" data-lang="deduction-type">Deduction Type</label>
+<select id="deduction-type">
+<option value="percentage" data-lang="percentage">Percentage</option>
+<option value="fixed" data-lang="fixed-amount">Fixed Amount</option>
+</select>
+</div>
+<div>
+<label for="deduction-amount" data-lang="amount">Amount</label>
+<div>
+<input type="number" id="deduction-amount" min="0" step="0.01" required>
+</div></div>
+<button type="submit" class="btn soft" data-lang="add-deduction">Add deduction</button>
+</form>
+      </section>
+    </div>
+  </section>
+
+  <section id="settings-content" class="tab-content" hidden>
+    <div class="workspace equal">
+      <section class="panel">
+        <h2 data-lang="general-settings">General settings</h2>
+        <form id="preferences">
+          <div class="field-grid">
+            <div><label for="user-name" data-lang="your-name">Your Name</label>
+<input type="text" id="user-name">
+</div>
+<div>
+<label for="hourly-rate" data-lang="hourly-rate">Hourly Rate ($)</label>
+<input type="number" id="hourly-rate" min="0" step="0.01" required max="1000000">
+</div>
+<div>
+<label for="overtime-multiplier" data-lang="overtime-multiplier">Overtime Multiplier</label>
+<input type="number" id="overtime-multiplier" min="1" step="0.01" value="1.5" required max="100">
+</div>
+<div>
+<label for="currency-symbol" data-lang="currency-symbol">Currency Symbol</label>
+<input type="text" id="currency-symbol" value="$" required maxlength="8">
+</div>
+<div>
+<label for="std-work-hours" data-lang="standard-hours">Standard Work Hours Per Week</label>
+<input type="number" id="std-work-hours" min="0" step="0.01" max="168" required value="40">
+</div>
+<div>
+<label for="work-week-start" data-lang="work-week-start">Work Week Start Day</label>
+<select id="work-week-start">
+<option value="0" data-lang="sunday">Sunday</option>
+<option value="1" data-lang="monday">Monday</option>
+<option value="2" data-lang="tuesday">Tuesday</option>
+<option value="3" data-lang="wednesday">Wednesday</option>
+<option value="4" data-lang="thursday">Thursday</option>
+<option value="5" data-lang="friday">Friday</option>
+<option value="6" data-lang="saturday">Saturday</option>
+</select>
+</div>
+<div><label for="time-format" data-lang="time-format">Time Format</label>
+<select id="time-format">
+<option value="12" data-lang="12hr-format">12-hour (AM/PM)</option>
+<option value="24" data-lang="24hr-format">24-hour</option>
+</select>
+</div>
+
+          </div>
+          <label class="check"><input type="checkbox" id="dark-mode-toggle"> <span data-lang="dark-mode">Dark mode</span></label>
+          <p class="hint">Rate and overtime changes recalculate all saved shifts.</p>
+          <button type="submit" class="btn green" id="save-settings" data-lang="save-settings">Save settings</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2 data-lang="data-management">Data management</h2>
+        <p>Keep a backup before clearing browser data or switching devices. Private browsing can erase records when you close the window. Mobile records only transfer by file.</p>
+        <hr>
+        <h3 data-lang="export-data">Export data</h3>
+        <p data-lang="export-description">Download your time entries and settings as a JSON file.</p>
+        <div class="actions">
+          <button class="btn small soft" id="export-data"><span data-lang="export">Export</span> JSON</button>
+          <button class="btn small soft" id="csv-all"><span data-lang="export">Export</span> CSV</button>
+        </div>
+        <hr>
+        <h3 data-lang="import-data">Import data</h3>
+        <label for="import-file" data-lang="import-description">Restore your data from a previously exported file.</label>
+        <input type="file" id="import-file" accept=".json,application/json">
+        <button class="btn small soft" id="import-data" disabled data-lang="import">Import</button>
+        <hr>
+        <button class="remove" id="reset-data" data-lang="reset-data">Reset data</button>
+      </section>
+    </div>
+  </section>
+  <details class="panel tracker-help">
+    <summary>How to use your personal timesheet</summary>
+    <p>Clock in on the dashboard and use Pause for unpaid breaks. Clock out to finish the shift. To add a missed shift, open <a href="#time-tracking">Time Tracking</a>. Use its start date even if you worked past midnight.</p>
+    <p>Set your hourly rate, the first day of the week and your overtime threshold in <a href="#settings">Settings</a>. The clock tracks worked time while a shift is active. Your reports update when you clock out. The Earnings tab lets you compare a week, month, year or custom date range.</p>
+    <p>Export your finished shifts as a CSV for a spreadsheet, or save a JSON backup before clearing site data. Records are local to this browser. For a one-time calculation, try the <a href="/work-hours-calculator/">work hours calculator</a>, <a href="/time-card-calculator/">printable weekly time card</a> or <a href="/overtime-calculator/">overtime pay calculator</a>.</p>
+  </details>
+</div>
+<aside id="analytics" hidden aria-label="Optional analytics"><div class="wrap choices">
+<p>Allow Google Analytics cookies to measure visits? Your shifts, pay and notes stay in this browser. <a href="/privacy.html">Privacy</a></p>
+<div><button id="decline" class="btn small soft">Decline</button><button id="allow" class="btn small soft">Allow</button></div>
+</div></aside>
+
+</main>
+<footer><div class="wrap compact"><a href="/">Clock In Pro</a><a id="view-privacy" href="/privacy.html" data-lang="privacy-policy">Privacy Policy</a><a id="view-terms" href="/terms.html" data-lang="terms-of-use">Terms of Use</a><button class="plain" id="choices">Analytics settings</button></div></footer>
+</body>
+</html>

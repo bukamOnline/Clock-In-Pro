@@ -1,0 +1,17 @@
+<section class="clock-card" aria-label="Time clock">
+  <div class="clock-meta"><span id="today">{{icon:cal}} <span id="date-text">Today</span></span><span id="status-message" role="status">Clocked out</span></div>
+  <div class="digits" dir="ltr"><time id="current-time" role="timer">00:00:00</time><span id="period"></span></div>
+  <div id="shift-info" hidden></div>
+  <div class="clock-actions">
+    <button class="btn green" id="clock-btn" disabled><span class="play" aria-hidden="true"></span><span id="clock-label">Clock in</span></button>
+    <button class="btn soft" id="pause-btn" hidden>Pause</button>
+  </div>
+  <a href="/app/#add" class="manual">{{icon:plus}} <span id="add-manual">Add time manually</span></a>
+  <div class="clock-foot">
+    <div><span id="week-label">This week</span><strong id="week-hours">0h 00m</strong></div>
+    <div><span id="pay-label">Est. earnings</span><strong id="week-earnings">$0.00</strong></div>
+    <a href="/app/#rate" id="set-rate">{{icon:settings}} <span id="rate-label">Set rate</span></a>
+  </div>
+  <p id="clock-error" class="error" role="alert"></p>
+  <noscript>Enable JavaScript and browser storage to run the clock.</noscript>
+</section>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overtime Calculator for Time and a Half | Clock In Pro</title>
+  <meta name="description" content="Calculate weekly overtime pay at time and a half, double time or a custom multiplier. See your overtime rate, regular pay, extra hours and total gross pay.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Nocturnal Devs">
+  <meta name="application-name" content="Clock In Pro">
+
+  <link rel="canonical" href="https://www.clockinpro.app/overtime-calculator/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clock In Pro">
+  <meta property="og:url" content="https://www.clockinpro.app/overtime-calculator/">
+  <meta property="og:title" content="Overtime Calculator for Time and a Half | Clock In Pro">
+  <meta property="og:description" content="Calculate weekly overtime pay at time and a half, double time or a custom multiplier. See your overtime rate, regular pay, extra hours and total gross pay.">
+  <meta property="og:image" content="https://www.clockinpro.app/assets/clock-in-pro.jpg">
+  <meta property="og:image:alt" content="Clock In Pro online time clock against a riverside skyline at sunrise">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Overtime Calculator for Time and a Half | Clock In Pro">
+  <meta name="twitter:description" content="Calculate weekly overtime pay at time and a half, double time or a custom multiplier. See your overtime rate, regular pay, extra hours and total gross pay.">
+  <meta name="twitter:image" content="https://www.clockinpro.app/assets/clock-in-pro.jpg">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/tools.css">
+  <link rel="modulepreload" href="/assets/time-utils.js">
+  <link rel="modulepreload" href="/assets/hours.mjs">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.clockinpro.app/#publisher",
+      "name": "Nocturnal Devs",
+      "url": "https://www.nocturnaldevs.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.clockinpro.app/#website",
+      "url": "https://www.clockinpro.app/",
+      "name": "Clock In Pro",
+      "publisher": {
+        "@id": "https://www.clockinpro.app/#publisher"
+      },
+      "inLanguage": "en",
+      "sameAs": [
+        "https://apps.apple.com/us/app/clock-in-pro/id6760953624",
+        "https://play.google.com/store/apps/details?id=com.nocturnaldevs.hourstracker"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.clockinpro.app/overtime-calculator/#page",
+      "url": "https://www.clockinpro.app/overtime-calculator/",
+      "name": "Overtime Calculator for Time and a Half | Clock In Pro",
+      "description": "Calculate weekly overtime pay at time and a half, double time or a custom multiplier. See your overtime rate, regular pay, extra hours and total gross pay.",
+      "isPartOf": {
+        "@id": "https://www.clockinpro.app/#website"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "primaryImageOfPage": "https://www.clockinpro.app/assets/clock-in-pro.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Clock In Pro",
+          "item": "https://www.clockinpro.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Overtime calculator",
+          "item": "https://www.clockinpro.app/overtime-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+  <script defer src="/assets/site.js"></script>
+  <script type="module" src="/assets/calculator.js"></script>
+</head>
+<body class="calculator">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a href="/" class="brand"><img src="/assets/mark.svg" width="39" height="39" alt="">Clock In Pro</a>
+  <nav id="main-menu" aria-label="Main">
+    <a href="/app/">Time tracker</a>
+    <details class="tools-menu"><summary>Calculators <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="/work-hours-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM10 2h4m-2 0v3m7.5 3 1.8-1.8M12 14l3-4"/></svg> Work hours calculator</a>
+<a href="/time-card-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 9h16M9 9v12m-5-6h16"/></svg> Time card calculator</a>
+<a href="/overtime-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/></svg> Overtime calculator</a></div></details>
+    <a href="/#how">How it works</a><a href="/#faq">FAQ</a>
+  </nav>
+  <a class="btn small navy" href="/#download"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M11 18.5h2"/></svg> Get the app</a>
+  <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-menu"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="main">
+<div class="wrap calc-shell">
+    <div class="crumb"><a href="/">Clock In Pro</a> <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg> <span>Overtime calculator</span></div>
+    <h1>Overtime pay calculator</h1>
+    <p class="lead">Find your overtime rate and estimated weekly pay. Use time and a half, double time or your own multiplier.</p>
+    <div class="calc-grid overtime">
+      <form class="panel" id="calculator" data-kind="overtime">
+        <h2><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/></svg> Hours and pay</h2>
+        <div class="field-grid"><label>Hourly rate ($)<input id="rate" type="number" min="0" max="1000000" step=".01" value="20" required inputmode="decimal"></label>
+       <label>Weekly hours worked<input type="number" min="0" max="168" step=".01" id="hours" value="43" required inputmode="decimal"></label>
+       <label>Overtime after (hours)<input id="threshold" type="number" min="0" max="168" step=".01" value="40" required inputmode="decimal"></label><label>Overtime multiplier<input id="multiplier" type="number" min="1" max="100" step=".01" value="1.5" required inputmode="decimal"></label></div>
+       <div class="actions"><button class="btn small soft" type="button" data-multiplier="1.5">Time and a half</button><button class="btn small soft" type="button" data-multiplier="2">Double time</button></div>
+        <p class="hint">Use paid hours after unpaid breaks. Set the weekly threshold and multiplier that apply to your schedule.</p>
+        <div class="actions"><button type="submit" class="btn green">Calculate</button><button type="reset" class="btn soft">Reset</button></div>
+        <p class="error" id="error" role="alert"></p>
+        <noscript>Enable JavaScript to use the calculator.</noscript>
+      </form>
+      <section class="panel result"><h2>Your results</h2>
+        <dl aria-live="polite"><div class="pair"><dt>Estimated gross pay</dt><dd id="result-0">—</dd></div>
+<div class="pair"><dt>Regular pay</dt><dd id="result-1">—</dd></div>
+<div class="pair"><dt>Overtime hours</dt><dd id="result-2">—</dd></div>
+<div class="pair"><dt>Overtime rate</dt><dd id="result-3">—</dd></div>
+<div class="pair"><dt>Overtime pay</dt><dd id="result-4">—</dd></div></dl>
+        <button class="btn navy" type="button" id="print">Print results</button>
+        <p class="hint">Estimates before deductions. This calculator won’t add hours to your tracker.</p>
+      </section>
+    </div>
+    <div class="learn">
+      <article><h2>How to calculate overtime pay</h2><p>Subtract the weekly threshold from total paid hours. If the result is positive, those are overtime hours. Multiply them by your hourly rate and your overtime multiplier, then add regular pay.</p>
+      <h3>What is time and a half for $20 an hour?</h3>
+      <p>At 1.5 times $20, the overtime rate is $30 an hour. With 43 hours and a 40-hour threshold you earn $800 for the first 40 hours and $90 for the last three. The total is $890 before deductions.</p>
+      <h3>How much is double time?</h3>
+      <p>Double time uses a 2.0 multiplier. At $20 per hour, three hours at double time pay $120, bringing the same week to $920. Use the buttons above to compare both examples.</p>
+      <h3>Can I use a different workweek?</h3>
+      <p>Yes. The threshold and multiplier are editable examples. This tool models one weekly rule. It doesn’t determine eligibility or apply daily, holiday or combined premiums. Use the <a href="/work-hours-calculator/">work hours calculator</a> to convert minutes to decimal hours first.</p></article>
+      <aside class="panel next"><h2>Keep a record</h2><p>Save shifts, edit breaks and export your hours from this browser.</p><a class="text-link" href="/app/">Open full tracker <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <hr><h3>More calculators</h3><a class="text-link" href="/work-hours-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM10 2h4m-2 0v3m7.5 3 1.8-1.8M12 14l3-4"/></svg> Work hours calculator</a><a class="text-link" href="/time-card-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 9h16M9 9v12m-5-6h16"/></svg> Time card calculator</a></aside>
+    </div>
+  </div><aside id="analytics" hidden aria-label="Optional analytics"><div class="wrap choices">
+<p>Allow Google Analytics cookies to measure visits? Your shifts, pay and notes stay in this browser. <a href="/privacy.html">Privacy</a></p>
+<div><button id="decline" class="btn small soft">Decline</button><button id="allow" class="btn small soft">Allow</button></div>
+</div></aside>
+</main>
+<footer><div class="wrap foot">
+  <div><a href="/" class="brand"><img src="/assets/mark.svg" width="39" height="39" alt="">Clock In Pro</a><p>© 2026 <a href="https://www.nocturnaldevs.com/">Nocturnal Devs</a></p></div>
+  <div><strong>Clock In Pro</strong><a href="/app/">Online time tracker</a><a href="/#how">How it works</a><a href="/#download">iOS &amp; Android</a></div>
+  <div><strong>Free tools</strong><a href="/work-hours-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM10 2h4m-2 0v3m7.5 3 1.8-1.8M12 14l3-4"/></svg> Work hours calculator</a>
+<a href="/time-card-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 9h16M9 9v12m-5-6h16"/></svg> Time card calculator</a>
+<a href="/overtime-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/></svg> Overtime calculator</a></div>
+  <div><strong>Support</strong><a href="/#faq">Help &amp; FAQ</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><button class="plain" id="choices">Analytics settings</button></div>
+</div></footer>
+</body>
+</html>

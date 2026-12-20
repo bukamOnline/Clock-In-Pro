@@ -1,0 +1,254 @@
+<div class="wrap app-shell">
+  <div class="page-top">
+    <h1 id="app-title">Online time tracker</h1>
+    <span class="local-label">{{icon:shield}} <span id="local">Saved in this browser</span></span>
+  </div>
+  <nav aria-label="Tracker" class="tabs">
+    <a href="#dashboard" id="tab-dashboard" aria-current="page">{{icon:grid}} <span data-lang="dashboard">Dashboard</span></a>
+    <a href="#time-tracking" id="tab-time-tracking">{{icon:card}} <span data-lang="time-tracking">Time Tracking</span></a>
+    <a href="#earnings" id="tab-earnings">{{icon:coin}} <span data-lang="earnings">Earnings</span></a>
+    <a href="#settings" id="tab-settings">{{icon:settings}} <span data-lang="settings">Settings</span></a>
+  </nav>
+  <noscript>Turn on JavaScript and browser storage to track time on this device.</noscript>
+  <p id="app-error" class="error" role="alert"></p>
+  <div id="notice" role="status" hidden></div>
+  <section id="dashboard-content" class="tab-content">
+    <div class="workspace">
+      {{clock}}
+      <section class="panel reports">
+        <div class="pair">
+          <h2 id="report-heading">Hours &amp; pay</h2>
+          <a class="text-link" href="#earnings"><span data-lang="earnings">Earnings</span> {{icon:forward}}</a>
+        </div>
+        <table id="totals">
+          <thead><tr><td></td><th scope="col" data-lang="current-week">Current week</th><th scope="col" data-lang="current-month">Current month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-lang="hours-worked">Hours worked</th><td id="total-week"></td><td id="month-hours"></td></tr>
+            <tr><th scope="row" data-lang="overtime-hours">Overtime hours</th><td id="week-overtime"></td><td id="month-overtime"></td></tr>
+            <tr><th scope="row" data-lang="gross-earnings">Gross earnings</th><td id="gross-week"></td><td id="month-earnings"></td></tr>
+            <tr><th scope="row" data-lang="net-earnings">Net earnings</th><td id="week-net"></td><td id="month-net"></td></tr>
+          </tbody>
+        </table>
+        <p class="hint" id="report-note">Totals include completed shifts. Set your hourly rate to estimate earnings.</p>
+      </section>
+    </div>
+    <section class="panel history">
+      <div class="pair"><h2 data-lang="recent-entries">Recent entries</h2><a class="text-link" href="#time-tracking"><span data-lang="view-all-entries">View all entries</span> {{icon:forward}}</a></div>
+      <div id="recent-entries"></div>
+    </section>
+  </section>
+
+  <section id="time-tracking-content" class="tab-content" hidden>
+    <div class="workspace">
+      <section class="panel">
+        <h2 data-lang="manual-entry" id="manual-title">Manual time entry</h2>
+        <form id="manual-entry-form">
+<div>
+<label for="entry-date" data-lang="date">Date</label>
+<div>
+<input type="date" id="entry-date" required>
+</div>
+</div>
+<div class="field-grid">
+<div>
+<label for="clock-in-time" data-lang="clock-in-time">Clock In Time</label>
+<div>
+<input type="time" id="clock-in-time" required>
+</div>
+</div>
+<div>
+<label for="clock-out-time" data-lang="clock-out-time">Clock Out Time</label>
+<div>
+<input type="time" id="clock-out-time" required>
+</div>
+</div>
+</div>
+<p class="hint" id="overnight">An earlier clock-out time ends the shift the next day.</p>
+<div>
+<div class="pair">
+<span data-lang="breaks">Breaks</span>
+<button type="button" id="add-break-btn">
+{{icon:plus}} <span data-lang="add-break">Add Break</span>
+</button>
+</div>
+<div id="breaks-container">
+</div>
+</div>
+<div>
+<label for="entry-notes" data-lang="notes">Notes (Optional)</label>
+<textarea id="entry-notes" rows="2" maxlength="5000"></textarea>
+</div>
+<div class="actions">
+<button type="submit" id="save-entry-button" class="btn green" data-lang="save-entry">Save Entry</button>
+<button type="button" id="cancel-entry-button" class="btn soft" hidden data-lang="cancel">Cancel</button>
+</div></form>
+      </section>
+      <section class="panel history">
+        <div class="pair"><h2 data-lang="time-entries">Time entries</h2><button id="csv" class="btn small soft">Export CSV</button></div>
+        <div class="filters">
+          <label for="entries-month" data-lang="filter-month">Filter by month</label>
+          <input type="month" id="entries-month">
+          <button class="text-link" id="show-all" data-lang="all-months">All months</button>
+        </div>
+        <div id="time-entries-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="earnings-content" class="tab-content" hidden>
+    <div class="workspace equal">
+      <section class="panel">
+        <h2 data-lang="earnings-summary">Earnings summary</h2>
+        <label for="earnings-period" data-lang="select-period">Select period</label>
+        <select id="earnings-period">
+          <option value="week" data-lang="current-week">Current week</option>
+          <option value="month" data-lang="current-month">Current month</option>
+          <option value="year" data-lang="current-year">Current year</option>
+          <option value="custom" data-lang="custom-range">Custom range</option>
+        </select>
+        <div class="field-grid" id="custom-range" hidden>
+          <div><label for="start-date" data-lang="start-date">Start date</label><input type="date" id="start-date"></div>
+          <div><label for="end-date" data-lang="end-date">End date</label><input type="date" id="end-date"></div>
+        </div>
+        <p id="range-error" class="error" role="alert"></p>
+        <dl class="amounts" id="earnings-report">
+          <div class="pair"><dt data-lang="regular-hours">Regular Hours:</dt><dd id="summary-regular-hours">0.00</dd></div>
+<div class="pair"><dt data-lang="overtime-hours">Overtime Hours:</dt><dd id="summary-overtime-hours">0.00</dd></div>
+<div class="pair"><dt data-lang="regular-pay">Regular Pay:</dt><dd id="summary-regular-pay">0.00</dd></div>
+<div class="pair"><dt data-lang="overtime-pay">Overtime Pay:</dt><dd id="summary-overtime-pay">0.00</dd></div>
+<div class="pair"><dt data-lang="gross-pay">Gross Pay:</dt><dd id="summary-gross-pay">0.00</dd></div>
+<div class="pair"><dt data-lang="tax-deductions">Tax Deductions:</dt><dd id="summary-tax">0.00</dd></div>
+<div class="pair"><dt data-lang="other-deductions">Other Deductions:</dt><dd id="summary-deductions">0.00</dd></div>
+<div class="pair"><dt data-lang="net-pay">Net Pay:</dt><dd id="summary-net-pay">0.00</dd></div>
+        </dl>
+        <a href="#rate" class="text-link">{{icon:settings}} <span data-lang="hourly-rate">Hourly rate</span> <span id="current-rate"></span></a>
+        <p class="hint">Estimates use your current rate and weekly overtime threshold. Each shift counts toward the date it began. Check your own pay rules.</p>
+      </section>
+      <section class="panel">
+        <h2 data-lang="manage-deductions">Manage deductions</h2>
+        <form id="tax-form">
+          <div class="field-grid">
+            <div><label for="income-tax-rate" data-lang="income-tax-rate">Income Tax Rate (%)</label>
+<input type="number" id="income-tax-rate" min="0" max="100" step="0.01" value="0">
+</div>
+<div>
+<label for="social-security" data-lang="social-security">Social Security (%)</label>
+<input type="number" id="social-security" min="0" max="100" step="0.01" value="0">
+</div>
+<div>
+<label for="medicare" data-lang="medicare">Medicare (%)</label>
+<input type="number" id="medicare" min="0" max="100" step="0.01" value="0">
+</div>
+<div>
+<label for="state-tax" data-lang="state-tax">State Tax (%)</label>
+<input type="number" id="state-tax" min="0" max="100" step="0.01" value="0">
+</div>
+
+          </div>
+          <button type="submit" id="save-tax-settings" class="btn green" data-lang="save-tax-settings">Save tax settings</button>
+        </form>
+        <hr>
+        <h3 data-lang="custom-deductions">Custom deductions</h3>
+        <p class="hint">A fixed amount applies once per report with shifts. A percentage applies to gross pay.</p>
+        <div id="custom-deductions-list"></div>
+        <form id="deduction-form">
+<div>
+<label for="deduction-name" data-lang="deduction-name">Deduction Name</label>
+<input type="text" maxlength="100" id="deduction-name" required>
+</div>
+<div>
+<label for="deduction-type" data-lang="deduction-type">Deduction Type</label>
+<select id="deduction-type">
+<option value="percentage" data-lang="percentage">Percentage</option>
+<option value="fixed" data-lang="fixed-amount">Fixed Amount</option>
+</select>
+</div>
+<div>
+<label for="deduction-amount" data-lang="amount">Amount</label>
+<div>
+<input type="number" id="deduction-amount" min="0" step="0.01" required>
+</div></div>
+<button type="submit" class="btn soft" data-lang="add-deduction">Add deduction</button>
+</form>
+      </section>
+    </div>
+  </section>
+
+  <section id="settings-content" class="tab-content" hidden>
+    <div class="workspace equal">
+      <section class="panel">
+        <h2 data-lang="general-settings">General settings</h2>
+        <form id="preferences">
+          <div class="field-grid">
+            <div><label for="user-name" data-lang="your-name">Your Name</label>
+<input type="text" id="user-name">
+</div>
+<div>
+<label for="hourly-rate" data-lang="hourly-rate">Hourly Rate ($)</label>
+<input type="number" id="hourly-rate" min="0" step="0.01" required max="1000000">
+</div>
+<div>
+<label for="overtime-multiplier" data-lang="overtime-multiplier">Overtime Multiplier</label>
+<input type="number" id="overtime-multiplier" min="1" step="0.01" value="1.5" required max="100">
+</div>
+<div>
+<label for="currency-symbol" data-lang="currency-symbol">Currency Symbol</label>
+<input type="text" id="currency-symbol" value="$" required maxlength="8">
+</div>
+<div>
+<label for="std-work-hours" data-lang="standard-hours">Standard Work Hours Per Week</label>
+<input type="number" id="std-work-hours" min="0" step="0.01" max="168" required value="40">
+</div>
+<div>
+<label for="work-week-start" data-lang="work-week-start">Work Week Start Day</label>
+<select id="work-week-start">
+<option value="0" data-lang="sunday">Sunday</option>
+<option value="1" data-lang="monday">Monday</option>
+<option value="2" data-lang="tuesday">Tuesday</option>
+<option value="3" data-lang="wednesday">Wednesday</option>
+<option value="4" data-lang="thursday">Thursday</option>
+<option value="5" data-lang="friday">Friday</option>
+<option value="6" data-lang="saturday">Saturday</option>
+</select>
+</div>
+<div><label for="time-format" data-lang="time-format">Time Format</label>
+<select id="time-format">
+<option value="12" data-lang="12hr-format">12-hour (AM/PM)</option>
+<option value="24" data-lang="24hr-format">24-hour</option>
+</select>
+</div>
+
+          </div>
+          <label class="check"><input type="checkbox" id="dark-mode-toggle"> <span data-lang="dark-mode">Dark mode</span></label>
+          <p class="hint">Rate and overtime changes recalculate all saved shifts.</p>
+          <button type="submit" class="btn green" id="save-settings" data-lang="save-settings">Save settings</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2 data-lang="data-management">Data management</h2>
+        <p>Keep a backup before clearing browser data or switching devices. Private browsing can erase records when you close the window. Mobile records only transfer by file.</p>
+        <hr>
+        <h3 data-lang="export-data">Export data</h3>
+        <p data-lang="export-description">Download your time entries and settings as a JSON file.</p>
+        <div class="actions">
+          <button class="btn small soft" id="export-data"><span data-lang="export">Export</span> JSON</button>
+          <button class="btn small soft" id="csv-all"><span data-lang="export">Export</span> CSV</button>
+        </div>
+        <hr>
+        <h3 data-lang="import-data">Import data</h3>
+        <label for="import-file" data-lang="import-description">Restore your data from a previously exported file.</label>
+        <input type="file" id="import-file" accept=".json,application/json">
+        <button class="btn small soft" id="import-data" disabled data-lang="import">Import</button>
+        <hr>
+        <button class="remove" id="reset-data" data-lang="reset-data">Reset data</button>
+      </section>
+    </div>
+  </section>
+  <details class="panel tracker-help">
+    <summary>How to use your personal timesheet</summary>
+    <p>Clock in on the dashboard and use Pause for unpaid breaks. Clock out to finish the shift. To add a missed shift, open <a href="#time-tracking">Time Tracking</a>. Use its start date even if you worked past midnight.</p>
+    <p>Set your hourly rate, the first day of the week and your overtime threshold in <a href="#settings">Settings</a>. The clock tracks worked time while a shift is active. Your reports update when you clock out. The Earnings tab lets you compare a week, month, year or custom date range.</p>
+    <p>Export your finished shifts as a CSV for a spreadsheet, or save a JSON backup before clearing site data. Records are local to this browser. For a one-time calculation, try the <a href="/work-hours-calculator/">work hours calculator</a>, <a href="/time-card-calculator/">printable weekly time card</a> or <a href="/overtime-calculator/">overtime pay calculator</a>.</p>
+  </details>
+</div>
+{{choices}}

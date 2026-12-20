@@ -1,0 +1,60 @@
+<section class="hero">
+  <img class="skyline" src="/assets/morning-1920.webp" srcset="/assets/morning-960.webp 960w, /assets/morning-1920.webp 1920w" sizes="100vw" width="1920" height="768" alt="" fetchpriority="high">
+  <div class="wrap hero-inner">
+    <div class="intro">
+      <p class="eyebrow"><span></span> Free work hours tracker</p>
+      <h1>Track your hours.<br><em>Know your pay.</em></h1>
+      <p class="lead">Clock in and out, track breaks and see your overtime and estimated earnings.</p>
+      <a href="/app/" class="btn navy">Open full tracker {{icon:forward}}</a>
+    </div>
+    {{clock}}
+  </div>
+</section>
+<div class="benefits"><div class="wrap">
+  <span>{{icon:shield}} Saved on your device</span><span>{{icon:check}} No account required</span><span>{{icon:file}} Export your timesheet</span><span>{{icon:phone}} Web, iOS &amp; Android</span>
+</div></div>
+<section class="wrap section" id="calculators">
+  <h2>Free time calculators</h2>
+  <div class="tools">{{cards}}</div>
+</section>
+{{choices}}
+<section class="tint" id="how">
+  <div class="wrap section split">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2>From clock-in to timesheet</h2>
+      <ol class="steps">
+        <li><h3>Start your shift</h3><p>Click Clock in when you start work. Pause for an unpaid break and resume when you’re back. The timer survives closing the tab.</p></li>
+        <li><h3>Review your hours</h3><p>Clock out to save the shift. Forgot to punch in? Add the times yourself, including overnight hours, breaks and notes.</p></li>
+        <li><h3>Check your estimated pay</h3><p>Set your hourly rate, workweek and overtime multiplier. Review the totals in Earnings, then export your time entries as a CSV.</p></li>
+      </ol>
+      <a class="text-link" href="/app/#add">Add a past shift {{icon:forward}}</a>
+    </div>
+    <div class="example">
+      <div class="pair"><h3>Weekly timesheet</h3><span>Example</span></div>
+      <div class="bar-chart" role="img" aria-label="Five 8-hour weekdays and 3 hours on Saturday, with Sunday off">
+        <div>8h<i style="height:102px"></i>Mon</div><div>8h<i style="height:102px"></i>Tue</div><div>8h<i style="height:102px"></i>Wed</div><div>8h<i style="height:102px"></i>Thu</div><div>8h<i style="height:102px"></i>Fri</div><div>3h<i style="height:38px"></i>Sat</div><div>0h<i style="height:2px"></i>Sun</div>
+      </div>
+      <div class="pair"><span>40 regular hours × $20</span><b>$800.00</b></div>
+      <div class="pair"><span>3 overtime hours × $30</span><b>$90.00</b></div>
+      <div class="pair total"><span>Gross pay</span><b>$890.00</b></div>
+    </div>
+  </div>
+</section>
+<section class="wrap section split faq" id="faq">
+  <div><p class="eyebrow">FAQ</p><h2>Using Clock In Pro</h2></div>
+  <div>
+    <details open><summary>Is the online time clock free?</summary><p>Yes. Clock in, save shifts, estimate pay and export your own timesheet for free. You don’t need an account, a subscription or a mobile download.</p></details>
+    <details><summary>Can I transfer hours from the mobile app?</summary><p>Yes. In the mobile app, go to Settings and export your data. Open <a href="/app/#settings">web settings</a> and import the JSON file. Import replaces the destination’s records, so back them up first. The app and website do not sync automatically.</p></details>
+    <details><summary>Where are my hours stored?</summary><p>Records live in this browser on this device. Return with the same browser profile to see them. Clearing site data or closing a private session can erase them. Export a JSON backup regularly, and use CSV for a spreadsheet.</p></details>
+    <details><summary>How are breaks and overnight shifts counted?</summary><p>The tracker subtracts unpaid breaks from elapsed time. Use the day the shift started for a manual entry. If the end time is earlier than the start, the tracker uses the next day. For example, 10 PM to 6 AM with a 30-minute break is 7 hours 30 minutes on a typical night.</p></details>
+    <details><summary>How does overtime affect my estimate?</summary><p>Set the weekly threshold and multiplier in <a href="/app/#rate">Settings</a>. Hours above the threshold use the overtime rate. The tracker assigns each shift to its start date and applies current settings to saved hours. Estimates may differ from your pay stub.</p></details>
+  </div>
+</section>
+<section class="wrap download" id="download">
+  <div><h2>Take your time clock with you.</h2><p>Track your next shift on iPhone or Android.</p></div>
+  <div class="stores">
+    <a href="{{apple}}" class="btn navy"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M17 1c0 2.8-2.1 5-4.8 5 .1-2.6 2.2-4.8 4.8-5Zm3.9 16c-.6 1.6-2.6 5.5-4.9 5.5-1.3 0-2.3-.9-3.9-.9-1.5 0-2.6.9-3.8.9C5.8 22.5 2 16.9 2 12c0-3.7 2.5-6.2 5.6-6.2 1.6 0 3.2 1 4.4 1 1 0 2.8-1.1 4.6-1.1 1.7 0 3.4.8 4.5 2.2-4 2.4-3.7 7.2-.2 9.1Z"/></svg><span><small>Download on the</small>App Store</span></a>
+    <a href="{{android}}" class="btn navy"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path fill="#48beff" d="M3 2v20l11-10z"/><path fill="#4fd69a" d="M3 2l11 10 3-3z"/><path fill="#ff606b" d="M3 22l11-10 3 3z"/><path fill="#ffd775" d="m14 12 3-3 5 3-5 3z"/></svg><span><small>Get it on</small>Google Play</span></a>
+  </div>
+</section>

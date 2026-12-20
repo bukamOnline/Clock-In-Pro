@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Time Card Calculator with Breaks &amp; Overtime | Clock In Pro</title>
+  <meta name="description" content="Add up a weekly timesheet with lunch breaks, overtime and estimated pay. Enter seven days of clock-in and clock-out times, then print your time card or save a PDF.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Nocturnal Devs">
+  <meta name="application-name" content="Clock In Pro">
+
+  <link rel="canonical" href="https://www.clockinpro.app/time-card-calculator/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clock In Pro">
+  <meta property="og:url" content="https://www.clockinpro.app/time-card-calculator/">
+  <meta property="og:title" content="Free Time Card Calculator with Breaks &amp; Overtime | Clock In Pro">
+  <meta property="og:description" content="Add up a weekly timesheet with lunch breaks, overtime and estimated pay. Enter seven days of clock-in and clock-out times, then print your time card or save a PDF.">
+  <meta property="og:image" content="https://www.clockinpro.app/assets/clock-in-pro.jpg">
+  <meta property="og:image:alt" content="Clock In Pro online time clock against a riverside skyline at sunrise">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Time Card Calculator with Breaks &amp; Overtime | Clock In Pro">
+  <meta name="twitter:description" content="Add up a weekly timesheet with lunch breaks, overtime and estimated pay. Enter seven days of clock-in and clock-out times, then print your time card or save a PDF.">
+  <meta name="twitter:image" content="https://www.clockinpro.app/assets/clock-in-pro.jpg">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/tools.css">
+  <link rel="modulepreload" href="/assets/time-utils.js">
+  <link rel="modulepreload" href="/assets/hours.mjs">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.clockinpro.app/#publisher",
+      "name": "Nocturnal Devs",
+      "url": "https://www.nocturnaldevs.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.clockinpro.app/#website",
+      "url": "https://www.clockinpro.app/",
+      "name": "Clock In Pro",
+      "publisher": {
+        "@id": "https://www.clockinpro.app/#publisher"
+      },
+      "inLanguage": "en",
+      "sameAs": [
+        "https://apps.apple.com/us/app/clock-in-pro/id6760953624",
+        "https://play.google.com/store/apps/details?id=com.nocturnaldevs.hourstracker"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.clockinpro.app/time-card-calculator/#page",
+      "url": "https://www.clockinpro.app/time-card-calculator/",
+      "name": "Free Time Card Calculator with Breaks & Overtime | Clock In Pro",
+      "description": "Add up a weekly timesheet with lunch breaks, overtime and estimated pay. Enter seven days of clock-in and clock-out times, then print your time card or save a PDF.",
+      "isPartOf": {
+        "@id": "https://www.clockinpro.app/#website"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "primaryImageOfPage": "https://www.clockinpro.app/assets/clock-in-pro.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Clock In Pro",
+          "item": "https://www.clockinpro.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Time card calculator",
+          "item": "https://www.clockinpro.app/time-card-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+  <script defer src="/assets/site.js"></script>
+  <script type="module" src="/assets/calculator.js"></script>
+</head>
+<body class="calculator">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a href="/" class="brand"><img src="/assets/mark.svg" width="39" height="39" alt="">Clock In Pro</a>
+  <nav id="main-menu" aria-label="Main">
+    <a href="/app/">Time tracker</a>
+    <details class="tools-menu"><summary>Calculators <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="/work-hours-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM10 2h4m-2 0v3m7.5 3 1.8-1.8M12 14l3-4"/></svg> Work hours calculator</a>
+<a href="/time-card-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 9h16M9 9v12m-5-6h16"/></svg> Time card calculator</a>
+<a href="/overtime-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/></svg> Overtime calculator</a></div></details>
+    <a href="/#how">How it works</a><a href="/#faq">FAQ</a>
+  </nav>
+  <a class="btn small navy" href="/#download"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M11 18.5h2"/></svg> Get the app</a>
+  <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-menu"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="main">
+<div class="wrap calc-shell">
+    <div class="crumb"><a href="/">Clock In Pro</a> <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg> <span>Time card calculator</span></div>
+    <h1>Weekly time card calculator</h1>
+    <p class="lead">Build a free seven-day timesheet with breaks and overtime. Print your hours or save a PDF from your browser.</p>
+    <div class="calc-grid card">
+      <form class="panel" id="calculator" data-kind="card">
+        <h2><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 9h16M9 9v12m-5-6h16"/></svg> Your time card</h2>
+        <div class="field-grid"><label>Week starting<input id="start-day" type="date" required></label><label>Hourly rate ($)<input id="rate" type="number" min="0" max="1000000" step=".01" placeholder="Optional" inputmode="decimal"></label><label>Overtime after (hours)<input id="threshold" type="number" min="0" max="168" step=".01" value="40" required inputmode="decimal"></label><label>Overtime multiplier<input id="multiplier" type="number" min="1" max="100" step=".01" value="1.5" required inputmode="decimal"></label></div>
+      <div class="days"><div class="day headings" aria-hidden="true"><span>Day</span><span>Clock in</span><span>Clock out</span><span>Break (min)</span><span>Hours</span></div>
+      <div class="day">
+    <strong class="day-name">Day 1</strong>
+    <label><span>Clock in</span><input type="time" aria-label="Day 1 Clock in" id="start0" ></label>
+    <label><span>Clock out</span><input type="time" aria-label="Day 1 Clock out" id="end0" ></label>
+    <label><span>Break (min)</span><input type="number" aria-label="Day 1 Break (min)" id="rest0" min="0" step="1" max="1439" inputmode="numeric" placeholder="0"></label>
+    <output class="day-total" aria-label="Day 1 total">—</output>
+  </div>
+<div class="day">
+    <strong class="day-name">Day 2</strong>
+    <label><span>Clock in</span><input type="time" aria-label="Day 2 Clock in" id="start1" ></label>
+    <label><span>Clock out</span><input type="time" aria-label="Day 2 Clock out" id="end1" ></label>
+    <label><span>Break (min)</span><input type="number" aria-label="Day 2 Break (min)" id="rest1" min="0" step="1" max="1439" inputmode="numeric" placeholder="0"></label>
+    <output class="day-total" aria-label="Day 2 total">—</output>
+  </div>
+<div class="day">
+    <strong class="day-name">Day 3</strong>
+    <label><span>Clock in</span><input type="time" aria-label="Day 3 Clock in" id="start2" ></label>
+    <label><span>Clock out</span><input type="time" aria-label="Day 3 Clock out" id="end2" ></label>
+    <label><span>Break (min)</span><input type="number" aria-label="Day 3 Break (min)" id="rest2" min="0" step="1" max="1439" inputmode="numeric" placeholder="0"></label>
+    <output class="day-total" aria-label="Day 3 total">—</output>
+  </div>
+<div class="day">
+    <strong class="day-name">Day 4</strong>
+    <label><span>Clock in</span><input type="time" aria-label="Day 4 Clock in" id="start3" ></label>
+    <label><span>Clock out</span><input type="time" aria-label="Day 4 Clock out" id="end3" ></label>
+    <label><span>Break (min)</span><input type="number" aria-label="Day 4 Break (min)" id="rest3" min="0" step="1" max="1439" inputmode="numeric" placeholder="0"></label>
+    <output class="day-total" aria-label="Day 4 total">—</output>
+  </div>
+<div class="day">
+    <strong class="day-name">Day 5</strong>
+    <label><span>Clock in</span><input type="time" aria-label="Day 5 Clock in" id="start4" ></label>
+    <label><span>Clock out</span><input type="time" aria-label="Day 5 Clock out" id="end4" ></label>
+    <label><span>Break (min)</span><input type="number" aria-label="Day 5 Break (min)" id="rest4" min="0" step="1" max="1439" inputmode="numeric" placeholder="0"></label>
+    <output class="day-total" aria-label="Day 5 total">—</output>
+  </div>
+<div class="day">
+    <strong class="day-name">Day 6</strong>
+    <label><span>Clock in</span><input type="time" aria-label="Day 6 Clock in" id="start5" ></label>
+    <label><span>Clock out</span><input type="time" aria-label="Day 6 Clock out" id="end5" ></label>
+    <label><span>Break (min)</span><input type="number" aria-label="Day 6 Break (min)" id="rest5" min="0" step="1" max="1439" inputmode="numeric" placeholder="0"></label>
+    <output class="day-total" aria-label="Day 6 total">—</output>
+  </div>
+<div class="day">
+    <strong class="day-name">Day 7</strong>
+    <label><span>Clock in</span><input type="time" aria-label="Day 7 Clock in" id="start6" ></label>
+    <label><span>Clock out</span><input type="time" aria-label="Day 7 Clock out" id="end6" ></label>
+    <label><span>Break (min)</span><input type="number" aria-label="Day 7 Break (min)" id="rest6" min="0" step="1" max="1439" inputmode="numeric" placeholder="0"></label>
+    <output class="day-total" aria-label="Day 7 total">—</output>
+  </div></div>
+      <button type="button" class="text-link" id="repeat">Copy first shift to next 4 empty days</button>
+        <p class="hint">Leave days off blank. Shifts ending after midnight count on their start day. Use one row per shift day.</p>
+        <div class="actions"><button type="submit" class="btn green">Calculate</button><button type="reset" class="btn soft">Reset</button></div>
+        <p class="error" id="error" role="alert"></p>
+        <noscript>Enable JavaScript to use the calculator.</noscript>
+      </form>
+      <section class="panel result"><h2>Week total</h2>
+        <dl aria-live="polite"><div class="pair"><dt>Total hours</dt><dd id="result-0">—</dd></div>
+<div class="pair"><dt>Decimal hours</dt><dd id="result-1">—</dd></div>
+<div class="pair"><dt>Regular hours</dt><dd id="result-2">—</dd></div>
+<div class="pair"><dt>Overtime hours</dt><dd id="result-3">—</dd></div>
+<div class="pair"><dt>Estimated gross pay</dt><dd id="result-4">—</dd></div></dl>
+        <button class="btn navy" type="button" id="print">Print time card</button>
+        <p class="hint">Estimates before deductions. This calculator won’t add hours to your tracker.</p>
+      </section>
+    </div>
+    <div class="learn">
+      <article><h2>How to total a weekly timesheet</h2><p>Choose your first workday. Enter each shift and total unpaid break minutes, then check the daily hours. The calculator adds the paid minutes across all seven days and applies your overtime threshold once for the week.</p>
+      <h3>Sample time card with lunch and overtime</h3>
+      <p>Work 8:30 AM to 5:00 PM with a 30-minute unpaid lunch for five days and you have 40 paid hours. Add three hours on Saturday for 43 total. With a $20 rate, a 40-hour threshold and a 1.5 multiplier, that’s $800 regular pay plus $90 overtime, or $890 gross.</p>
+      <h3>How do I save or print my time card?</h3>
+      <p>Choose Print time card and select your printer or Save as PDF if your device offers it. This worksheet clears when you leave. The <a href="/app/">personal time tracker</a> saves multiple shifts per day, individual breaks and notes in this browser.</p>
+      <h3>Which hours go into overtime?</h3>
+      <p>The weekly calculator applies one multiplier to hours above your chosen threshold. If you already have the weekly total, use the <a href="/overtime-calculator/">overtime calculator</a> to compare rates.</p></article>
+      <aside class="panel next"><h2>Keep a record</h2><p>Save shifts, edit breaks and export your hours from this browser.</p><a class="text-link" href="/app/">Open full tracker <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <hr><h3>More calculators</h3><a class="text-link" href="/work-hours-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM10 2h4m-2 0v3m7.5 3 1.8-1.8M12 14l3-4"/></svg> Work hours calculator</a><a class="text-link" href="/overtime-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/></svg> Overtime calculator</a></aside>
+    </div>
+  </div><aside id="analytics" hidden aria-label="Optional analytics"><div class="wrap choices">
+<p>Allow Google Analytics cookies to measure visits? Your shifts, pay and notes stay in this browser. <a href="/privacy.html">Privacy</a></p>
+<div><button id="decline" class="btn small soft">Decline</button><button id="allow" class="btn small soft">Allow</button></div>
+</div></aside>
+</main>
+<footer><div class="wrap foot">
+  <div><a href="/" class="brand"><img src="/assets/mark.svg" width="39" height="39" alt="">Clock In Pro</a><p>© 2026 <a href="https://www.nocturnaldevs.com/">Nocturnal Devs</a></p></div>
+  <div><strong>Clock In Pro</strong><a href="/app/">Online time tracker</a><a href="/#how">How it works</a><a href="/#download">iOS &amp; Android</a></div>
+  <div><strong>Free tools</strong><a href="/work-hours-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM10 2h4m-2 0v3m7.5 3 1.8-1.8M12 14l3-4"/></svg> Work hours calculator</a>
+<a href="/time-card-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 9h16M9 9v12m-5-6h16"/></svg> Time card calculator</a>
+<a href="/overtime-calculator/"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/></svg> Overtime calculator</a></div>
+  <div><strong>Support</strong><a href="/#faq">Help &amp; FAQ</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><button class="plain" id="choices">Analytics settings</button></div>
+</div></footer>
+</body>
+</html>
