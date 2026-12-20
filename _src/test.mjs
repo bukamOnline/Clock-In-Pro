@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync as read, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
 import {defaults,earnings,manualEntry,time,validateBackup} from '../assets/hours.mjs';
 import {record} from '../assets/store.js';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
@@ -40,12 +41,42 @@ assert.equal(time.calculateWorkedHours(finished),1.5);
 assert.equal(active,null);
 console.log('Passed shift, break, daylight saving, weekly overtime, pay, backup and pause checks.');
 const protectedFiles = {
-  'privacy.html':'efe2da50301d9eee0e204159e7043852db591c09c26efed222d27f567028a174',
+  'privacy.html':'e48fd08b88db86d27cd7403023614d165d43e19ab130245ff2a63bf3472de9aa',
   'terms.html':'0c973a27a5f151625642d9fb3b734f3fa46a345f4fece257991dd538f132fef0'
 };
 for (const [file,digest] of Object.entries(protectedFiles)) {
   assert.equal(createHash('sha256').update(read(file)).digest('hex'),digest,file+' changed');
+  assert.doesNotMatch(read(file,'utf8'),/site\.js|googletagmanager|G-R2PK4WGHSE/);
 }
+assert.equal(read('privacy.html','utf8').match(/Google Analytics 4/g)?.length,3);
+const script = read('assets/site.js','utf8');
+function measure({origin='https://www.clockinpro.app',navigator={},previous}={}) {
+  const window = {}, tags = [];
+  const document = {
+    referrer:'https://example.org/private?name=sample',
+    querySelector:selector=>selector.includes('canonical') ? {href:origin+'/app/'} : null,
+    createElement:()=>({}), head:{appendChild:tag=>tags.push(tag.src)}
+  };
+  runInNewContext(script,{window,document,navigator,location:{origin},URL,
+    localStorage:{getItem:key=>key==='cip-analytics' ? previous : null}});
+  return {tags, commands:(window.dataLayer||[]).map(args=>Array.from(args))};
+}
+const {tags,commands} = measure();
+assert.deepEqual(tags,['https://www.googletagmanager.com/gtag/js?id=G-R2PK4WGHSE']);
+const configs = commands.filter(([key])=>key==='config');
+assert.equal(configs.length,1);
+assert.equal(configs[0][1],'G-R2PK4WGHSE');
+assert.equal(configs[0][2].page_location,'https://www.clockinpro.app/app/');
+assert.equal(configs[0][2].page_referrer,'https://example.org');
+assert.equal(configs[0][2].allow_google_signals,false);
+assert.equal(commands[0][2].analytics_storage,'denied');
+assert(commands[0][2].region.includes('CA-QC'));
+assert.equal(commands[1][2].ad_storage,'denied');
+for (const test of [{origin:'http://localhost'},{previous:'decline'},
+       {navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}}]) {
+  assert.deepEqual(measure(test).tags,[]);
+}
+console.log('Passed automatic website analytics, clean URL, privacy and production-only checks.');
 const home = read('index.html','utf8');
 for (const tag of ['google-site-verification','msvalidate.01']) {
   assert(home.includes('<meta name="'+tag+'" content="'),tag+' missing');
@@ -59,6 +90,9 @@ const seen = new Set();
 for(const url of urls) {
   const path = new URL(url).pathname;
   const html = read('.'+path+'index.html','utf8');
+  assert.doesNotMatch(html,/id="(?:analytics|allow|decline|choices)"|Analytics settings|Allow Google Analytics/);
+  assert.equal(html.match(/src="\/assets\/site\.js\b/g)?.length,1);
+  assert(html.includes('href="/privacy.html"'));
   assert(html.includes('rel="canonical" href="'+url+'"'));
   assert(!html.includes('noindex') && !html.includes('{{'));
   assert.equal([...html.matchAll(/<h1\b/g)].length,1);

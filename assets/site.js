@@ -26,60 +26,44 @@
     });
   }
 
-  // Website-only GA4 property. Never send shift data, form events, URL arguments or hashes.
+  // Only the public website uses this GA4 stream. Leave local previews and WebViews alone.
+  if (location.origin !== 'https://www.clockinpro.app') return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  try {
+    // Respect a refusal saved before the site switched to automatic measurement.
+    if (localStorage.getItem('cip-analytics') === 'decline') return;
+  } catch { return; }
+
   const id = 'G-R2PK4WGHSE';
-  const key = 'cip-analytics';
-  const panel = document.querySelector('#analytics');
-  const choices = document.querySelector('#choices');
-  const production = location.origin === 'https://www.clockinpro.app';
-  let loaded = false;
-  function launch() {
-    if (!production || loaded) return;
-    loaded = true;
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ window.dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    const params = {page_location:document.querySelector('link[rel="canonical"]').href,
-      page_referrer:document.referrer ? new URL(document.referrer).origin : '',
-      allow_google_signals:false, allow_ad_personalization_signals:false};
-    gtag('set',params);
-    gtag('js',new Date());
-    gtag('config',id,params);
-    document.head.appendChild(tag);
-  }
-  function choose(allow) {
-    try {localStorage.setItem(key,allow ? 'allow':'decline')} catch {}
-    panel.hidden = true;
-    window['ga-disable-' + id] = !allow;
-    if (allow) launch();
-    else {
-      for (const name of ['_ga','_ga_'+id.slice(2)]) {
-        for (const domain of ['', '; Domain=clockinpro.app','; Domain=www.clockinpro.app']) {
-          document.cookie = name + '=;Max-Age=0;Path=/' + domain;
-        }
-      }
-    }
-  }
-  if (!panel) return;
-  let choice;
-  try {choice = localStorage.getItem(key)} catch {}
-  if (!choice && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') panel.hidden = false;
-  if (choice === 'allow') launch();
-  window.addEventListener('storage',event => {
-    if (event.key === key || event.key === null) {
-      window['ga-disable-' + id] = event.newValue !== 'allow';
-      if (event.newValue === 'allow') launch();
-      panel.hidden = Boolean(event.newValue);
-    }
+  const canonical = document.querySelector('link[rel="canonical"]')?.href;
+  if (!canonical || window['ga-disable-' + id]) return;
+  const params = {
+    page_location: canonical,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  };
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  // Let the Google tag apply regional defaults without a separate geolocation service.
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT',
+             'LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH','CA-QC']
   });
-  choices.addEventListener('click', () => {
-    panel.hidden = false;
-    document.getElementById('decline').focus();
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
   });
-  document.getElementById('allow').addEventListener('click',()=>choose(true));
-  document.getElementById('decline').addEventListener('click',()=>choose(false));
+  gtag('set', 'ads_data_redaction', true);
+  // Apply canonical URLs before the very first page view. No form values or tracker events.
+  gtag('set', params);
+  gtag('js', new Date());
+  gtag('config', id, params);
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.referrerPolicy = 'no-referrer';
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(tag);
 })();

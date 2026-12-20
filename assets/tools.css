@@ -32,7 +32,7 @@ body.dark{color-scheme:dark;--ink:#edf6fa;--muted:#b6cbd7;--paper:#193649;--gree
 .tracker .clock-foot{grid-template-columns:1fr 1fr minmax(45px,auto)}
 .tracker #set-rate{max-width:95px}
 .tracker .digits{font-size:clamp(2.95rem,4.7vw,4rem)}
-.panel p,.panel .text-link,.panel .remove,.panel .plain{font-size:.92rem}
+.panel p,.panel .text-link,.panel .remove{font-size:.92rem}
 .panel .pair{flex-wrap:wrap}
 .panel .pair>span{overflow-wrap:anywhere}
 .panel .hint{font-size:.86rem;margin-top:1rem}
@@ -88,7 +88,7 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 .amounts .pair:last-child{font-size:1.18rem;font-weight:725;color:var(--green)}
 #notice{position:fixed;z-index:4;inset:auto auto 1.5rem 50%;transform:translateX(-50%);background:var(--navy);color:white;box-shadow:var(--shadow);padding:12px 20px;border-radius:12px;pointer-events:none}
 #app-error:not(:empty){margin:0 0 16px}
-footer,#analytics{background:var(--paper)}
+footer{background:var(--paper)}
 @media(max-width:1000px){
  .workspace{gap:18px}.tracker .clock-card,.panel{padding:20px}
  .tracker .digits{font-size:2.84rem}
@@ -159,7 +159,7 @@ footer,#analytics{background:var(--paper)}
 @media print{
  @page{margin:12mm}
  body.calculator{background:white;color:black;font-size:10pt}
- .calculator header,.calculator footer,#analytics,.crumb,.calculator .lead,.learn,.calculator button,.calculator .actions,.calculator .hint,.calculator #repeat,.calculator .skip{display:none!important}
+ .calculator header,.calculator footer,.crumb,.calculator .lead,.learn,.calculator button,.calculator .actions,.calculator .hint,.calculator #repeat,.calculator .skip{display:none!important}
  .calc-shell{width:100%;max-width:none;padding:0}
  .calc-grid,.calc-grid.card{display:block}
  .calc-grid .panel{border:0;padding:12px 0;background:white;color:black;box-shadow:none}

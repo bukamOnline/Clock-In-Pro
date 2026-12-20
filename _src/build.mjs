@@ -45,12 +45,8 @@ const footer = `<footer><div class="wrap foot">
   <div>${brand}<p>© 2026 <a href="https://www.nocturnaldevs.com/">Nocturnal Devs</a></p></div>
   <div><strong>Clock In Pro</strong><a href="/app/">Online time tracker</a><a href="/#how">How it works</a><a href="/#download">iOS &amp; Android</a></div>
   <div><strong>Free tools</strong>${links}</div>
-  <div><strong>Support</strong><a href="/#faq">Help &amp; FAQ</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><button class="plain" id="choices">Analytics settings</button></div>
+  <div><strong>Support</strong><a href="/#faq">Help &amp; FAQ</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
 </div></footer>`;
-const consent = `<aside id="analytics" hidden aria-label="Optional analytics"><div class="wrap choices">
-<p>Allow Google Analytics cookies to measure visits? Your shifts, pay and notes stay in this browser. <a href="/privacy.html">Privacy</a></p>
-<div><button id="decline" class="btn small soft">Decline</button><button id="allow" class="btn small soft">Allow</button></div>
-</div></aside>`;
 const pages = [
   {slug:'',title:'Free Work Hours Tracker & Online Time Clock | Clock In Pro',
     name:'Clock In Pro',description:'Clock in online, pause for breaks and track your work hours for free. Calculate overtime, estimate pay and export a timesheet. No account or download required.',
@@ -74,7 +70,7 @@ for (const page of pages) {
   const title = escape(page.title), desc = escape(page.description);
   const content = page.html.replaceAll('{{clock}}',source('clock')).replaceAll('{{cards}}',cards)
     .replaceAll('{{apple}}',apple).replaceAll('{{android}}',android)
-    .replaceAll('{{choices}}',consent).replace(/\{\{icon:(\w+)\}\}/g,(_,key) => icon(key));
+    .replace(/\{\{icon:(\w+)\}\}/g,(_,key) => icon(key));
   if (content.includes('{{')) throw Error(page.name);
   const html = `<!doctype html>
 <html lang="en">
@@ -113,7 +109,7 @@ for (const page of pages) {
   ${home ? '' : '<link rel="stylesheet" href="/assets/tools.css">'}
   ${['time-utils.js','hours.mjs',...(home || app ? ['store.js'] : []),...(app ? ['clock.js','languages.js'] : [])].map(file=>`<link rel="modulepreload" href="/assets/${file}">`).join('\n  ')}
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph},null,2)}</script>
-  <script defer src="/assets/site.js?v=2"></script>
+  <script defer src="/assets/site.js?v=3"></script>
   <script type="module" src="/assets/${page.script || 'calculator'}.js"></script>
 </head>
 <body class="${home?'home':app?'tracker':'calculator'}">
@@ -122,7 +118,7 @@ ${app ? source('app-header') : nav}
 <main id="main">
 ${content}
 </main>
-${app ? `<footer><div class="wrap compact"><a href="/">Clock In Pro</a><a id="view-privacy" href="/privacy.html" data-lang="privacy-policy">Privacy Policy</a><a id="view-terms" href="/terms.html" data-lang="terms-of-use">Terms of Use</a><button class="plain" id="choices">Analytics settings</button></div></footer>` : footer}
+${app ? `<footer><div class="wrap compact"><a href="/">Clock In Pro</a><a id="view-privacy" href="/privacy.html" data-lang="privacy-policy">Privacy Policy</a><a id="view-terms" href="/terms.html" data-lang="terms-of-use">Terms of Use</a></div></footer>` : footer}
 </body>
 </html>
 `;

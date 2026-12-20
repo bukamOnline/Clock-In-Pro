@@ -102,5 +102,5 @@ for (const c of calculators) {
       <aside class="panel next"><h2>Keep a record</h2><p>Save shifts, edit breaks and export your hours from this browser.</p><a class="text-link" href="/app/">Open full tracker {{icon:forward}}</a>
       <hr><h3>More calculators</h3>${calculators.filter(other=>other!==c).map(other=>`<a class="text-link" href="/${other.slug}/">{{icon:${other.icon}}} ${other.name}</a>`).join('')}</aside>
     </div>
-  </div>{{choices}}`;
+  </div>`;
 }

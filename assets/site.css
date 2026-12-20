@@ -24,7 +24,7 @@ summary::-webkit-details-marker{display:none}
 .skip:focus{top:1rem}
 .wrap{width:min(var(--w),89%);margin-inline:auto}
 .icon{display:inline-block;vertical-align:middle;flex-shrink:0}
-.btn,.text-link,.brand,.back,.manual,.pair,.compact,.nav,nav,nav summary,nav details a,.clock-meta,.clock-actions,#today,#status-message,#set-rate,.benefits span,.stores,.choices,.choices div,.download{display:flex;align-items:center;gap:.6rem}
+.btn,.text-link,.brand,.back,.manual,.pair,.compact,.nav,nav,nav summary,nav details a,.clock-meta,.clock-actions,#today,#status-message,#set-rate,.benefits span,.stores,.download{display:flex;align-items:center;gap:.6rem}
 .btn{display:inline-flex;justify-content:center;border:1px solid transparent;font-weight:680;font-size:1rem;line-height:1.3;letter-spacing:-.015em;padding:.96rem 1.42rem;border-radius:12px;min-height:51px;transition:background .16s,transform .16s}
 .btn:active,.tool:active{transform:translateY(1px)}
 .btn.small{font-size:.925rem;min-height:43px;padding:.7rem 1.1rem;border-radius:10px;gap:.4rem}
@@ -35,7 +35,7 @@ summary::-webkit-details-marker{display:none}
 .green:hover{background:#056343}
 .soft{background:var(--soft);color:var(--ink);border-color:var(--line)}
 .soft:hover{background:var(--tint);border-color:var(--green)}
-.plain:hover,.text-link:hover,.manual:hover,#set-rate:hover,.foot a:hover,.compact a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.text-link:hover,.manual:hover,#set-rate:hover,.foot a:hover,.compact a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
 header{position:relative;z-index:3;background:var(--paper)}
 .nav{justify-content:space-between;min-height:80px}
 .brand{font-weight:815;font-size:1.55rem;line-height:1.06;letter-spacing:-.055em;white-space:nowrap}
@@ -131,10 +131,6 @@ nav>a:hover,nav summary:hover,.back:hover{color:var(--green)}
 .download p{margin-top:9px}
 .stores a{line-height:1.2;white-space:nowrap;padding:11px 17px;font-size:1.14rem;letter-spacing:-.025em}
 .stores small{display:block;font-size:.65rem;letter-spacing:0;font-weight:500}
-.choices,.choices div{justify-content:space-between}
-.choices{padding-block:1rem;gap:1.25rem}
-#analytics{border-block:1px solid var(--line)}
-.choices p,.choices .btn{font-size:.875rem}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr;gap:1.4rem;padding-block:56px}
 .foot>div{display:flex;align-items:start;gap:.55rem;flex-direction:column}
@@ -191,7 +187,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
   .foot{padding-block:30px;gap:1rem;font-size:.84rem}
   .foot>div:first-child{grid-column:span 2}
   .download{margin-bottom:40px;padding-inline:12px}.stores a{padding:9px 13px;font-size:1rem;gap:.4rem}.stores svg{width:22px}
-  .choices{flex-direction:column;gap:.7rem;text-align:center}
   .compact{gap:1rem;font-size:.85rem}
 }
 @media(max-width:395px){
