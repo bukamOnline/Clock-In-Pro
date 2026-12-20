@@ -89,6 +89,7 @@ for (const page of pages) {
   <meta name="author" content="Nocturnal Devs">
   <meta name="application-name" content="Clock In Pro">
   ${home ? `<meta name="google-site-verification" content="nwtEsoho2i8-FmwmTaJnZTqJYfQ_R2DMcDQjEqgvMJQ">
+  <meta name="msvalidate.01" content="96372FDF0734692CDE44727029667E5A">
   <meta name="apple-itunes-app" content="app-id=6760953624">
   <meta name="google-play-app" content="app-id=com.nocturnaldevs.hourstracker">` : ''}
   <link rel="canonical" href="${url}">
