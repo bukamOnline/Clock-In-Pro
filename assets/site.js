@@ -43,10 +43,12 @@
     function gtag(){ window.dataLayer.push(arguments); }
     window.gtag = gtag;
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    gtag('js',new Date());
-    gtag('config', id, {page_location:document.querySelector('link[rel="canonical"]').href,
+    const params = {page_location:document.querySelector('link[rel="canonical"]').href,
       page_referrer:document.referrer ? new URL(document.referrer).origin : '',
-      allow_google_signals:false,allow_ad_personalization_signals:false});
+      allow_google_signals:false, allow_ad_personalization_signals:false};
+    gtag('set',params);
+    gtag('js',new Date());
+    gtag('config',id,params);
     document.head.appendChild(tag);
   }
   function choose(allow) {

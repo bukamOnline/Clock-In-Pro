@@ -112,7 +112,7 @@ for (const page of pages) {
   ${home ? '' : '<link rel="stylesheet" href="/assets/tools.css">'}
   ${['time-utils.js','hours.mjs',...(home || app ? ['store.js'] : []),...(app ? ['clock.js','languages.js'] : [])].map(file=>`<link rel="modulepreload" href="/assets/${file}">`).join('\n  ')}
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph},null,2)}</script>
-  <script defer src="/assets/site.js"></script>
+  <script defer src="/assets/site.js?v=2"></script>
   <script type="module" src="/assets/${page.script || 'calculator'}.js"></script>
 </head>
 <body class="${home?'home':app?'tracker':'calculator'}">
