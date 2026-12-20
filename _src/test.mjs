@@ -46,6 +46,12 @@ const protectedFiles = {
 for (const [file,digest] of Object.entries(protectedFiles)) {
   assert.equal(createHash('sha256').update(read(file)).digest('hex'),digest,file+' changed');
 }
+const home = read('index.html','utf8');
+for (const tag of ['google-site-verification','msvalidate.01']) {
+  assert(home.includes('<meta name="'+tag+'" content="'),tag+' missing');
+}
+const indexNowKey = 'a9327278a87a4555a186c61d935565a0';
+assert.equal(read(indexNowKey+'.txt','utf8'),indexNowKey);
 const map = read('sitemap.xml','utf8');
 const urls = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(urls.length,5);
@@ -65,5 +71,5 @@ for(const url of urls) {
   JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   for(const [,file] of html.matchAll(/(?:href|src)="(\/[^"?#]*)/g)) assert(existsSync('.'+file),file);
 }
-console.log('Passed five page checks, sitemap, metadata, structured data, internal links and legal file checks.');
+console.log('Passed five page checks, verification tags, IndexNow, sitemap, metadata, structured data, internal links and legal file checks.');
 process.exit(0);

@@ -16,4 +16,4 @@ The Google tag only starts on the production origin after the visitor chooses Al
 
 ## Search engine verification
 
-Keep both the Google Search Console and Bing Webmaster Tools verification tags on the homepage. The root file  is the public [IndexNow verification file](https://www.indexnow.org/documentation). After changes are live, send just the new, updated or removed public URLs to a single IndexNow endpoint. The network shares the submission with participating engines. Never submit personal data, query strings or local tracker records.
+Keep both the Google Search Console and Bing Webmaster Tools verification tags on the homepage. The root file `a9327278a87a4555a186c61d935565a0.txt` is the public [IndexNow verification file](https://www.indexnow.org/documentation). After changes are live, send just the new, updated or removed public URLs to a single IndexNow endpoint. The network shares the submission with participating engines. Never submit personal data, query strings or local tracker records.
